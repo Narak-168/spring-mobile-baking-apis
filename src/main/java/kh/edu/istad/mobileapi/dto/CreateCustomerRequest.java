@@ -1,28 +1,28 @@
 package kh.edu.istad.mobileapi.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
+
+import java.time.LocalDate;
 
 @Builder
 public record CreateCustomerRequest(
-        @NotBlank(message = "Full Name is required")
+
+        @NotBlank(message = "Full name is required")
         String fullName,
 
         @NotBlank(message = "Gender is required")
         String gender,
 
-        @Email
+        @NotNull(message = "Date of birth is required")
+        LocalDate dob,
+
         String email,
-        String phone,
+        String phoneNumber,
         String remark,
 
-
-        //homework-V2
-        @NotBlank(message = "National Card ID is required")
-        String nationalCardID,
-
-        @NotBlank(message = "Segment is required")
-        String segmentName
+        String nationalCardId,
+        String customerSegment
 ) {
 }

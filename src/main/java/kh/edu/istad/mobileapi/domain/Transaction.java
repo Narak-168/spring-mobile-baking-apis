@@ -3,10 +3,14 @@ package kh.edu.istad.mobileapi.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @Entity
 @Table(name = "transactions")
 public class Transaction {
@@ -15,23 +19,21 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "tranType_id")
-    private TransactionType tranType;
+    @Column(nullable = false)
+    private BigDecimal amount;
 
-
-    @ManyToOne
-    @JoinColumn(name = "sender_id")
-    private Account sender;
-
-    @ManyToOne
-    @JoinColumn(name = "receiver_id")
-    private Account receiver;
-
-    @JoinColumn(nullable = false)
-    private Double amount;
-
-    @JoinColumn(columnDefinition = "TEXT")
+    @Column(length = 50)
     private String remark;
 
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @ManyToOne(optional = false)
+    private TransactionType transactionType;
+
+    @ManyToOne(optional = false)
+    private Account sender;
+
+    @ManyToOne(optional = false)
+    private Account receiver;
 }

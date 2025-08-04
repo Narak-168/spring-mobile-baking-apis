@@ -1,10 +1,13 @@
 package kh.edu.istad.mobileapi.dto;
+
+import java.math.BigDecimal;
+
 public record AccountResponse(
         String actNo,
-        String actType,
+        String actName,
         String actCurrency,
-        Double balance,
-        Boolean isDeleted,
-        Double overLimit
+        BigDecimal balance,
+        String accountType,
+        Boolean isHide
 ) {
 }

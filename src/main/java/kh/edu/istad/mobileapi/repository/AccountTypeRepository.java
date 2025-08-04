@@ -9,5 +9,5 @@ import java.util.Optional;
 
 @Repository
 public interface AccountTypeRepository extends JpaRepository<AccountType, Integer> {
-    Optional<AccountType> findByName(String name);
+    Optional<AccountType> findByType(String type);
 }

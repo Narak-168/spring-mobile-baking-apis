@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
@@ -19,32 +20,31 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(unique=true, nullable = false, length = 32)
+    @Column(unique = true, nullable = false, length = 32)
     private String actNo;
 
-    @ManyToOne
-    @JoinColumn(name = "actType_id")
-    private AccountType actType;
+    @Column(nullable = false, length = 50)
+    private String actName;
 
-    @Column(nullable=false)
+    @Column(nullable = false, length = 50)
     private String actCurrency;
 
     @Column(nullable = false)
-    private Double balance;
+    private BigDecimal balance;
+
+    @Column(nullable = false)
+    private BigDecimal overLimit;
+
+    @Column(nullable = false)
+    private Boolean isHide;
 
     @Column(nullable = false)
     private Boolean isDeleted;
 
-    @Column(nullable = false)
-    private Double overLimit;
+    @ManyToOne
+    @JoinColumn(nullable = false, name = "cust_id", referencedColumnName = "id")
+    private Customer customer; // cust_id
 
     @ManyToOne
-    @JoinColumn(name = "custom_id") //Change the name from customer_id --> custom_id
-    private  Customer customer;
-
-    @OneToMany(mappedBy = "sender")
-    private List<Transaction> senderTransactions;
-
-    @OneToMany(mappedBy = "receiver")
-    private List<Transaction> receiverTransactions;
+    private AccountType accountType;
 }

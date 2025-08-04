@@ -13,7 +13,6 @@ import lombok.Setter;
 @Entity
 public class KYC {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(nullable = false, unique = true)
@@ -30,6 +29,7 @@ public class KYC {
 //    private Customer customer;
 
     @OneToOne
+    @MapsId
     @JoinColumn(name = "customer_id")  // Changed from @MapsId
     private Customer customer;
 }

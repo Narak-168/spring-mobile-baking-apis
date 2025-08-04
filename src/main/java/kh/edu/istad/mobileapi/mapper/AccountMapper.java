@@ -3,18 +3,15 @@ package kh.edu.istad.mobileapi.mapper;
 import kh.edu.istad.mobileapi.domain.Account;
 import kh.edu.istad.mobileapi.dto.AccountResponse;
 import kh.edu.istad.mobileapi.dto.CreateAccountRequest;
-import kh.edu.istad.mobileapi.dto.UpdateAccountRequest;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface AccountMapper {
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void toAccountPartially(UpdateAccountRequest updateAccountRequest,
-                            @MappingTarget Account account);
-
+    @Mapping(target = "actCurrency", ignore = true)
+    @Mapping(target = "accountType", ignore = true)
     Account toAccount(CreateAccountRequest createAccountRequest);
 
-    @Mapping(target = "actType", expression = "java(account.getActType().getName().toUpperCase())")
+    @Mapping(source = "accountType.type", target = "accountType")
     AccountResponse fromAccount(Account account);
 }

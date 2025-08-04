@@ -10,22 +10,19 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface CustomerMapper {
 
-
+    // Partially update
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void toCustomerPartially(UpdateCustomerRequest updateCustomerRequest, @MappingTarget Customer customer);
+    void toCustomerPartially(UpdateCustomerRequest updateCustomerRequest,
+                             @MappingTarget Customer customer);
 
-    //DTO->Model
-    //Model->DTO
+    // DTO -> Model
+    // Model -> DTO
+    // return type is converted | target data
+    // parameter is source data
+    CustomerResponse fromCustomer(Customer customer);
 
-    //Return type is converted data
-    //parameter is source data
-
-
-    CustomerResponse fromCustomer(Customer customer); //Map Customer to CustomerResponse
-
-
+    @Mapping(source = "customerSegment", target = "customerSegment.segment")
     Customer toCustomer(CreateCustomerRequest createCustomerRequest);
-
 
 }
 

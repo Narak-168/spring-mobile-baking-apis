@@ -1,5 +1,7 @@
 package kh.edu.istad.mobileapi.controller;
 
+
+
 import jakarta.validation.Valid;
 import kh.edu.istad.mobileapi.dto.CreateCustomerRequest;
 import kh.edu.istad.mobileapi.dto.CustomerResponse;
@@ -7,56 +9,57 @@ import kh.edu.istad.mobileapi.dto.UpdateCustomerRequest;
 import kh.edu.istad.mobileapi.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
 @RestController
 @RequestMapping("/api/v1/customers")
 @RequiredArgsConstructor
 public class CustomerController {
+
     private final CustomerService customerService;
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PutMapping("/{phoneNumber}")
+    public void disableByPhoneNumber(@PathVariable String phoneNumber) {
+        customerService.disableByPhoneNumber(phoneNumber);
+    }
+
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{phoneNumber}")
+    public void deleteByPhoneNumber(
+            @PathVariable String phoneNumber
+    ) {
+        customerService.deleteByPhoneNumber(phoneNumber);
+    }
+
+    @PatchMapping("/{phoneNumber}")
+    public CustomerResponse updateByPhoneNumber(
+            @PathVariable String phoneNumber,
+            @RequestBody UpdateCustomerRequest updateCustomerRequest
+    ) {
+        return customerService.updateByPhoneNumber(phoneNumber,
+                updateCustomerRequest);
+    }
+
+
+    @GetMapping("/{phoneNumber}")
+    public CustomerResponse findByPhoneNumber(@PathVariable String phoneNumber) {
+        return customerService.findByPhoneNumber(phoneNumber);
+    }
+
+
     @GetMapping
-    public List<CustomerResponse> getAllCustomers() {
-        return customerService.findAllCustomers();
+    public List<CustomerResponse> findAll() {
+        return customerService.findAll();
     }
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public CustomerResponse createCustomer(@Valid @RequestBody CreateCustomerRequest createCustomerRequest) {
-        return customerService.createCustomer(createCustomerRequest);
+    public CustomerResponse createNew(@Valid @RequestBody CreateCustomerRequest createCustomerRequest) {
+        return customerService.createNew(createCustomerRequest);
     }
 
-    @GetMapping("/{phone}")
-    public CustomerResponse findByPhone( @PathVariable String phone) {
-        return customerService.findByPhone(phone);
-    }
-
-    @PatchMapping("/{phone}")
-    void updateByPhone(@PathVariable String phone,
-                       @RequestBody UpdateCustomerRequest updateCustomerRequest) {}
-
-
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping("/{phone}")
-    void deleteByPhone(@PathVariable String phone) {
-        customerService.deleteByPhone(phone);
-    }
-
-
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PutMapping("/{phone}")
-    public void disableByPhone(@PathVariable String phone){
-        customerService.disableByPhone(phone);
-    }
-
-    //homework-V2
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PutMapping("/verify/{nationalCardId}")
-    public void verifyKYCByNationalCardId(@PathVariable String nationalCardId) {
-        customerService.verifyByKYCNationalCardID(nationalCardId);
-    }
 }

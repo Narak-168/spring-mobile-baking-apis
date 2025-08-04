@@ -18,8 +18,11 @@ public class TransactionType {
     private Integer id;
 
     @Column(length = 50, nullable = false, unique = true)
-    private  String name;
+    private  String type;
 
-    @OneToMany(mappedBy = "tranType")
+    @Column(nullable = false)
+    private Boolean isDeleted;
+
+    @OneToMany(mappedBy = "transactionType")
     private List<Transaction> transactions;
 }

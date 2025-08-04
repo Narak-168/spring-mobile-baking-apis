@@ -14,11 +14,10 @@ public class AccountType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    @JoinColumn(nullable = false, unique = true)
-    private String name;
+    private String type;
 
-    @OneToMany(mappedBy = "actType")
+    @OneToMany(mappedBy = "accountType")
     private List<Account> accounts;
 }

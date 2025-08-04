@@ -8,12 +8,17 @@ import kh.edu.istad.mobileapi.dto.UpdateCustomerRequest;
 import java.util.List;
 
 public interface CustomerService {
-CustomerResponse createCustomer(CreateCustomerRequest createCustomerRequest);
-List<CustomerResponse> findAllCustomers();
-CustomerResponse findByPhone(String phone);
-CustomerResponse updateByPhone(String phone, UpdateCustomerRequest updateCustomerRequest);
-void deleteByPhone(String phone);
-void disableByPhone(String phone);
-//homework-V2
-void verifyByKYCNationalCardID(String nationalCardID);
+
+    void disableByPhoneNumber(String phoneNumber);
+
+    void deleteByPhoneNumber(String phoneNumber);
+
+    CustomerResponse updateByPhoneNumber(String phoneNumber, UpdateCustomerRequest updateCustomerRequest);
+
+    CustomerResponse findByPhoneNumber(String phoneNumber);
+
+    CustomerResponse createNew(CreateCustomerRequest createCustomerRequest);
+
+    List<CustomerResponse> findAll();
+
 }
