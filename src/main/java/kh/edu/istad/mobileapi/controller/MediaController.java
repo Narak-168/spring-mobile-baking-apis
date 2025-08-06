@@ -20,7 +20,7 @@ public class MediaController {
     private final MediaService mediaService;
 
     @PostMapping
-    public MediaResponse upload(@RequestPart MultipartFile file) {
+    public MediaResponse upload(@RequestBody MultipartFile file) {
         return mediaService.upload(file);
     }
     @ResponseStatus(HttpStatus.CREATED)

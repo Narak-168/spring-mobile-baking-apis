@@ -46,14 +46,14 @@ public class MediaServiceImpl implements MediaService {
 
         String name = UUID.randomUUID().toString();
 
-        // Find last index of dot (.)
+        // Find the last index of dot (.)
         int lastIndex = Objects.requireNonNull(file.getOriginalFilename())
                 .lastIndexOf('.');
         // Extract extension
         String extension = file.getOriginalFilename()
                 .substring(lastIndex + 1);
 
-        // Create path object
+        // Create the path of the object
         Path path = Paths.get(serverPath + String.format("%s.%s", name, extension));
 
         try {
@@ -81,45 +81,50 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     public List<MediaResponse> uploadMultiple(List<MultipartFile> files) {
-        if (files == null || files.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No files provided");
-        }
 
-        return files.stream()
-                .map(file -> {
-                    String originalFilename = file.getOriginalFilename();
-                    if (file.isEmpty()) {
-                        return new MediaResponse(originalFilename,file.getContentType(), "File is empty", file.getSize());
-                    }
-
-                    int lastIndexOf = Objects.requireNonNull(file.getOriginalFilename()).lastIndexOf(".");
-
-                    String extension = file.getOriginalFilename().substring(lastIndexOf + 1);
-
-                    Path path = Paths.get(serverPath + String.format("%s.%s", name, extension));
-
-                    try {
-                        Files.copy(file.getInputStream(),path);
-                    } catch (IOException e) {
-                        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "media upload failed");
-                    }
-
-                    Media media = new Media();
-                    media.setName(name);
-                    media.setExtension(extension);
-                    media.setMimeTypeFile(file.getContentType());
-                    media.setIsDeleted(false);
-
-                    media = mediaRepository.save(media);
-
-                    return MediaResponse.builder()
-                            .name(media.getName())
-                            .mimeTypeFile(media.getExtension())
-                            .size(file.getSize())
-                            .uri(baseUri + String.format("%s.%s", name, extension))
-                            .build();
-
-                })
+//        if (files == null || files.isEmpty()) {
+//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No files provided");
+//        }
+//
+//        return files.stream()
+//                .map(file -> {
+//                    String originalFilename = file.getOriginalFilename();
+//                    if (file.isEmpty()) {
+//                        return new MediaResponse(originalFilename,file.getContentType(), "File is empty", file.getSize());
+//                    }
+//
+//                    int lastIndexOf = Objects.requireNonNull(file.getOriginalFilename()).lastIndexOf(".");
+//
+//                    String extension = file.getOriginalFilename().substring(lastIndexOf + 1);
+//
+//                    Path path = Paths.get(serverPath + String.format("%s.%s", name, extension));
+//
+//                    try {
+//                        Files.copy(file.getInputStream(),path);
+//                    } catch (IOException e) {
+//                        throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "media upload failed");
+//                    }
+//
+//                    Media media = new Media();
+//                    media.setName(name);
+//                    media.setExtension(extension);
+//                    media.setMimeTypeFile(file.getContentType());
+//                    media.setIsDeleted(false);
+//
+//                    media = mediaRepository.save(media);
+//
+//                    return MediaResponse.builder()
+//                            .name(media.getName())
+//                            .mimeTypeFile(media.getExtension())
+//                            .size(file.getSize())
+//                            .uri(baseUri + String.format("%s.%s", name, extension))
+//                            .build();
+//
+//                })
+//                .collect(Collectors.toList());
+        return files
+                .stream()
+                .map(this::upload)
                 .collect(Collectors.toList());
     }
 

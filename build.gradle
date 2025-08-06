@@ -25,11 +25,14 @@ repositories {
 
 dependencies {
 
-    //
+    //add dependency of OAuth2
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 
-    //add new dependency Spring Security
-   implementation 'org.springframework.boot:spring-boot-starter-security'
+    //add dependency Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    //add dependency of KeyCloak
+    implementation 'org.keycloak:keycloak-admin-client:26.0.6'
 
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     compileOnly 'org.projectlombok:lombok'
